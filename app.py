@@ -1,6 +1,6 @@
 from flask import Flask, render_template, request
-import pickle
 import os
+import pickle
 from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
@@ -13,9 +13,6 @@ app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 # ---------------- LOAD MODEL ---------------- #
-
-import os
-import pickle
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -114,7 +111,6 @@ Thank you for contacting Customer Support.
 Our support team will review your complaint and contact you soon.
 """
 
-
 # ---------------- HOME ---------------- #
 
 @app.route("/")
@@ -130,7 +126,6 @@ def home():
         thank_you=False
     )
 
-
 # ---------------- PREDICT ---------------- #
 
 @app.route("/predict", methods=["POST"])
@@ -140,19 +135,30 @@ def predict():
 
     complaint_vector = vectorizer.transform([complaint])
 
-    prediction = model.predict(complaint_vector)[0]
+    # FIXED HERE
+    prediction = classifier.predict(complaint_vector)[0]
 
     issue = generate_response(complaint)
 
     complaint_lower = complaint.lower()
 
-    show_upload = any(word in complaint_lower for word in
-                      ["damaged", "damage", "broken", "crack", "cracked"])
+    show_upload = any(
+        word in complaint_lower
+        for word in ["damaged", "damage", "broken", "crack", "cracked"]
+    )
 
-    show_delivery_form = any(word in complaint_lower for word in
-                             ["late", "delay", "delayed",
-                              "not arrived", "not came",
-                              "never arrived", "didn't arrive"])
+    show_delivery_form = any(
+        word in complaint_lower
+        for word in [
+            "late",
+            "delay",
+            "delayed",
+            "not arrived",
+            "not came",
+            "never arrived",
+            "didn't arrive",
+        ]
+    )
 
     return render_template(
         "index.html",
@@ -164,7 +170,6 @@ def predict():
         show_delivery_form=show_delivery_form,
         thank_you=False
     )
-
 
 # ---------------- IMAGE UPLOAD ---------------- #
 
@@ -201,7 +206,6 @@ We will verify the image and process your refund or replacement within 24 hours.
         show_delivery_form=False,
         thank_you=True
     )
-
 
 # ---------------- DELIVERY DETAILS ---------------- #
 
@@ -242,11 +246,9 @@ We'll contact the courier partner and update you within 24 hours.
         thank_you=True
     )
 
-
 # ---------------- RUN APP ---------------- #
-
-import os
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
     app.run(host="0.0.0.0", port=port)
+    
