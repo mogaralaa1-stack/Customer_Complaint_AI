@@ -14,12 +14,19 @@ os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 # ---------------- LOAD MODEL ---------------- #
 
-with open("../models/classifier.pkl", "rb") as f:
-    model = pickle.load(f)
+import os
+import pickle
 
-with open("../models/vectorizer.pkl", "rb") as f:
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+classifier_path = os.path.join(BASE_DIR, "models", "classifier.pkl")
+vectorizer_path = os.path.join(BASE_DIR, "models", "vectorizer.pkl")
+
+with open(classifier_path, "rb") as f:
+    classifier = pickle.load(f)
+
+with open(vectorizer_path, "rb") as f:
     vectorizer = pickle.load(f)
-
 
 # ---------------- SMART RESPONSE ---------------- #
 
