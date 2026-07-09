@@ -1,0 +1,313 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+/* ---------------- BODY ---------------- */
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#6a11cb,#2575fc);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+/* ---------------- NAVBAR ---------------- */
+
+.navbar{
+    width:100%;
+    background:#fff;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 80px;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.logo{
+    font-size:26px;
+    font-weight:700;
+    color:#2575fc;
+}
+
+.navbar ul{
+    display:flex;
+    list-style:none;
+}
+
+.navbar li{
+    margin-left:30px;
+}
+
+.navbar a{
+    text-decoration:none;
+    color:#333;
+    font-weight:600;
+    transition:.3s;
+}
+
+.navbar a:hover{
+    color:#2575fc;
+}
+
+/* ---------------- MAIN CARD ---------------- */
+
+.container{
+    width:700px;
+    margin:60px auto;
+    background:rgba(255,255,255,.95);
+    backdrop-filter:blur(20px);
+    border-radius:20px;
+    padding:40px;
+    box-shadow:0 20px 40px rgba(0,0,0,.25);
+    animation:fadeIn .8s;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:30px;
+    color:#222;
+}
+
+/* ---------------- TEXTAREA ---------------- */
+
+textarea{
+    width:100%;
+    height:180px;
+    padding:18px;
+    border:2px solid #ddd;
+    border-radius:12px;
+    resize:none;
+    font-size:17px;
+    transition:.3s;
+}
+
+textarea:focus{
+    border-color:#2575fc;
+    outline:none;
+    box-shadow:0 0 8px rgba(37,117,252,.2);
+}
+
+/* ---------------- INPUT FIELDS ---------------- */
+
+input[type="text"],
+input[type="date"],
+input[type="email"]{
+    width:100%;
+    padding:14px;
+    margin-top:8px;
+    margin-bottom:18px;
+    border:2px solid #ddd;
+    border-radius:10px;
+    font-size:16px;
+    transition:.3s;
+}
+
+input[type="text"]:focus,
+input[type="date"]:focus,
+input[type="email"]:focus{
+    border-color:#2575fc;
+    outline:none;
+    box-shadow:0 0 8px rgba(37,117,252,.2);
+}
+
+/* ---------------- FILE INPUT ---------------- */
+
+input[type="file"]{
+    width:100%;
+    padding:12px;
+    border:2px solid #ddd;
+    border-radius:10px;
+    background:#fff;
+    cursor:pointer;
+    font-size:16px;
+    transition:.3s;
+}
+
+input[type="file"]:hover{
+    border-color:#2575fc;
+}
+
+/* ---------------- LABEL ---------------- */
+
+label{
+    display:block;
+    margin-top:10px;
+    font-weight:600;
+    color:#333;
+}
+
+/* ---------------- BUTTON ---------------- */
+
+button{
+    width:100%;
+    padding:16px;
+    margin-top:15px;
+    background:#2575fc;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#125ed8;
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(0,0,0,.25);
+}
+
+/* ---------------- RESULT ---------------- */
+
+.result{
+    margin-top:30px;
+    background:#e9fff0;
+    border-left:8px solid #28a745;
+    padding:25px;
+    border-radius:12px;
+    animation:fadeIn .8s;
+}
+
+.result h2{
+    color:#28a745;
+    margin-bottom:15px;
+}
+
+.result p{
+    font-size:17px;
+    margin:10px 0;
+}
+
+/* ---------------- ISSUE BOX ---------------- */
+
+.issue-box{
+    margin-top:30px;
+    background:#fff;
+    border-left:8px solid #2563eb;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 10px 20px rgba(0,0,0,.15);
+    animation:fadeIn .8s;
+}
+
+.issue-box h2{
+    color:#2563eb;
+    margin-bottom:15px;
+}
+
+.issue-box h3{
+    color:#444;
+    margin-bottom:15px;
+}
+
+.issue-box p{
+    white-space:pre-line;
+    line-height:1.8;
+    color:#444;
+    font-size:17px;
+}
+
+/* ---------------- SUCCESS MESSAGE ---------------- */
+
+.success-box{
+    margin-top:30px;
+    background:#e8fff1;
+    border-left:8px solid #28a745;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 10px 20px rgba(0,0,0,.15);
+    text-align:center;
+    animation:fadeIn .8s;
+}
+
+.success-box h2{
+    color:#28a745;
+    margin-bottom:15px;
+}
+
+.success-box p{
+    font-size:17px;
+    line-height:1.8;
+}
+
+/* ---------------- IMAGE ---------------- */
+
+.issue-box img{
+    width:100%;
+    max-width:350px;
+    display:block;
+    margin:20px auto;
+    border-radius:12px;
+    border:3px solid #2575fc;
+    box-shadow:0 10px 20px rgba(0,0,0,.2);
+}
+
+/* ---------------- FOOTER ---------------- */
+
+footer{
+    width:100%;
+    margin-top:auto;
+    background:#fff;
+    text-align:center;
+    padding:25px;
+    box-shadow:0 -5px 15px rgba(0,0,0,.15);
+    font-size:16px;
+}
+
+/* ---------------- ANIMATION ---------------- */
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ---------------- MOBILE ---------------- */
+
+@media(max-width:768px){
+
+.container{
+    width:90%;
+    padding:25px;
+}
+
+.navbar{
+    flex-direction:column;
+    gap:20px;
+    padding:20px;
+}
+
+.navbar ul{
+    flex-direction:column;
+    align-items:center;
+}
+
+.navbar li{
+    margin:10px 0;
+}
+
+.logo{
+    font-size:22px;
+}
+
+textarea{
+    height:150px;
+}
+
+button{
+    font-size:16px;
+}
+
+}

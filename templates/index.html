@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Complaint AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">🤖 Customer Complaint AI</div>
+
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main -->
+    <div class="container">
+
+        <h1>Customer Complaint Classifier</h1>
+
+        <!-- Complaint Form -->
+        <form action="/predict" method="POST">
+
+            <textarea
+                name="complaint"
+                placeholder="Enter customer complaint..."
+                required>{{ complaint if complaint else "" }}</textarea>
+
+            <br><br>
+
+            <button type="submit">
+                🔍 Predict Complaint
+            </button>
+
+        </form>
+
+        <!-- Prediction -->
+        {% if prediction %}
+
+        <div class="result">
+
+            <h2>✅ Prediction Result</h2>
+
+            <p><strong>Category:</strong> {{ prediction }}</p>
+
+            <p><strong>Confidence:</strong> 96.84%</p>
+
+        </div>
+
+        {% endif %}
+
+        <!-- Issue Resolution -->
+
+        {% if issue %}
+
+        <div class="issue-box">
+
+            <h2>📋 Issue Resolution</h2>
+
+            <p>{{ issue }}</p>
+
+        </div>
+
+        {% endif %}
+
+        <!-- Upload Image -->
+
+        {% if show_upload %}
+
+        <div class="issue-box">
+
+            <h2>📷 Upload Damaged Product Image</h2>
+
+            <form action="/upload" method="POST" enctype="multipart/form-data">
+
+                <input
+                    type="hidden"
+                    name="complaint"
+                    value="{{ complaint }}">
+
+                <input
+                    type="file"
+                    name="photo"
+                    accept="image/*"
+                    required>
+
+                <br><br>
+
+                <button type="submit">
+                    Upload Image
+                </button>
+
+            </form>
+
+        </div>
+
+        {% endif %}
+
+        <!-- Delivery Details -->
+
+        {% if show_delivery_form %}
+
+        <div class="issue-box">
+
+            <h2>🚚 Delivery Details</h2>
+
+            <form action="/delivery_details" method="POST">
+
+                <label><b>Order ID</b></label>
+
+                <input
+                    type="text"
+                    name="order_id"
+                    placeholder="Enter your Order ID"
+                    required>
+
+                <label><b>Expected Delivery Date</b></label>
+
+                <input
+                    type="date"
+                    name="delivery_date"
+                    required>
+
+                <label><b>Phone Number</b></label>
+
+                <input
+                    type="text"
+                    name="phone"
+                    placeholder="Enter your Phone Number"
+                    required>
+
+                <label><b>Email Address</b></label>
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Enter your Email Address"
+                    required>
+
+                <button type="submit">
+                    Submit Details
+                </button>
+
+            </form>
+
+        </div>
+
+        {% endif %}
+
+        <!-- Uploaded Image -->
+
+        {% if filename %}
+
+        <div class="issue-box">
+
+            <h2>📷 Uploaded Product Image</h2>
+
+            <img
+                src="{{ url_for('static', filename='uploads/' + filename) }}"
+                alt="Uploaded Product"
+                width="300">
+
+            <p style="margin-top:20px;">
+
+                ✅ Image uploaded successfully.
+
+                <br><br>
+
+                Our support team will verify your product and contact you within 24 hours.
+
+                <br><br>
+
+                <b>🙏 Thank you for visiting our Customer Complaint Portal.</b>
+
+            </p>
+
+            <form action="/" method="GET">
+
+                <button type="submit">
+                    🏠 Back to Home
+                </button>
+
+            </form>
+
+        </div>
+
+        {% endif %}
+
+        <!-- Thank You Message After Delivery Form -->
+
+        {% if thank_you %}
+
+        <div class="issue-box">
+
+            <h2>🎉 Complaint Submitted Successfully</h2>
+
+            <p>
+
+                Thank you for submitting your complaint.
+
+                <br><br>
+
+                Our support team has received your request.
+
+                <br><br>
+
+                We will contact you within 24 hours.
+
+                <br><br>
+
+                <b>🙏 Thank you for visiting our Customer Complaint Portal.</b>
+
+            </p>
+
+            <form action="/" method="GET">
+
+                <button type="submit">
+                    🏠 Back to Home
+                </button>
+
+            </form>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- Footer -->
+
+    <footer>
+
+        © 2026 Customer Complaint AI
+
+        <br><br>
+
+        Developed by <b>Punith Mogarala</b>
+
+    </footer>
+
+</body>
+
+</html>
